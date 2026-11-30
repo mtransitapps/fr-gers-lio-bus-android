@@ -3,7 +3,60 @@
     "use_route_short_name_for_route_id": true,
     "default_route_long_name_enabled": true,
     "direction_finder_enabled": true,
+    "direction_headsign_cleaners_old": [
+        {
+            "regex": "(?U)^([^-\\s]+\\s*[-\\s+]\\s*)+([^-\\s]+)$",
+            "replacement": "$2",
+            "comment": "Keep only after last '-' or ' '"
+        },
+        {
+            "comment": "Keep only after last '-'",
+            "regex": "(?U)^([^-]+\\s*[-]\\s*)+([^-]+)$",
+            "replacement": "$2"
+        }
+    ],
+    "direction_headsign_cleaners_old2": [
+        {
+            "comment": "keep only after ' / ' or last '-'",
+            "regex": "^(?:.*/|[^/]*-)",
+            "replacement": ""
+        }
+    ],
+    "direction_headsign_cleaners": [
+        {
+            "regex": "(LOMBEZ-SAMATAN|SAMATAN-LOMBEZ)",
+            "ignore_case": true,
+            "replacement": "Lombez",
+            "comment": "Route 954, ends/start at Lombez"
+        },
+        {
+            "comment": "remove all after '/'",
+            "regex": "/.*$"
+        },
+        {
+            "comment": "Keep only after last '-'",
+            "regex": "(?U)^([^-]+\\s*[-]\\s*)+([^-]+)$",
+            "replacement": "$2"
+        }
+    ],
     "trip_headsign_remove_via": true,
-    "trip_headsign_cleaners": [],
-    "stop_name_cleaners": []
+    "trip_headsign_cleaners": [
+        {
+            "regex": "^((?:(?! - )[\\s\\S])*)(\\s+-\\s+)(.+)$",
+            "replacement": "$1: $3",
+            "comment": "Keep 'city: location' (city more important when different than direction)"
+        }
+    ],
+    "stop_id_not_supported_configs": [
+        {
+            "original_stop_id": "3226646461",
+            "stop_id_int": 10078727
+        }
+    ],
+    "stop_name_cleaners": [
+        {
+            "regex": "^((?:(?! - )[\\s\\S])*)(\\s+-\\s+)(.+)$",
+            "replacement": "$1: $3"
+        }
+    ]
 }
