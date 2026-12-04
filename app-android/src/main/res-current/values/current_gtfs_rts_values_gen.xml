@@ -8,5 +8,5 @@
     <string name="current_gtfs_rts_area_min_lng">-0.26074746</string>
     <string name="current_gtfs_rts_area_max_lng">1.452512</string>
     <integer name="current_gtfs_rts_first_departure_in_sec">1793515080</integer><!-- 2026/11/01 07:38:00 CET -->
-    <integer name="current_gtfs_rts_last_departure_in_sec">1819748400</integer><!-- 2027/08/31 23:40:00 CEST -->
+    <integer name="current_gtfs_rts_last_departure_in_sec">1819746720</integer><!-- 2027/08/31 23:12:00 CEST -->
 </resources>
